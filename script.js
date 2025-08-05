@@ -9,7 +9,8 @@ const strongRegex = /(.*?)(\*{2}|_{2})(.*?)(\2)/gm
 const headerRegex = /^(#+\s)(.*)/gm
 const paragraph = /[\w\W]/
 const imgRegex = /!\[(.*?)]\((.*?)\)/gm
-const linkRegex = /\[(.*?)]\((.*?)\)/gm
+const linkRegex = /^\[(.*?)]\((.*?)\)/gm
+const quoteRegex = /^> (.*?)$/gm
 
  
 function convertMarkdown() {
@@ -21,6 +22,7 @@ function convertMarkdown() {
                 .replaceAll(headerRegex, '<h1>$2</h1>')
                 .replaceAll(strongRegex, '$1<strong>$3</strong>')
                 .replaceAll(italicRegex, '$1<em>$3</em>')
+                .replaceAll(quoteRegex, '<blockquote>$1</blockquote>')
 }
 
 
